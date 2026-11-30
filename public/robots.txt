@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://drpilit.github.io/sitemap-index.xml
