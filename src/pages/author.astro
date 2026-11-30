@@ -1,115 +1,19 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PublicationCard from '../components/PublicationCard.astro';
-import profile from '../data/profile.json';
-import publications from '../data/publications.json';
-
-const selectedPublications = [...publications]
-  .sort((a, b) => b.date.localeCompare(a.date))
-  .slice(0, 3);
-
-const profileDescription = 'John Leo L. Pilit is an Instructor at Bulacan Agricultural State College (BASC), a Licensed Professional Teacher, a Magna Cum Laude graduate, and a writer and researcher. He is the creator of drpilit.';
+const destination = '/about/';
+const canonicalDestination = Astro.site
+  ? new URL('/about/', Astro.site).href
+  : 'https://drpilit.github.io/about/';
 ---
-<BaseLayout
-  active="author"
-  title="John Leo L. Pilit — Educator, Researcher, and Writer | drpilit"
-  description={profileDescription}
-  pageType="ProfilePage"
-  image="/images/drpilit-social-card.jpg"
->
-  <section class="page-hero content-width author-hero">
-    <p class="section-kicker">AUTHOR PROFILE</p>
-    <h1>John Leo L.<br /><em>Pilit.</em></h1>
-    <p class="page-intro">Instructor, Licensed Professional Teacher, researcher, and writer. Creator of <em>drpilit</em>.</p>
-  </section>
-
-  <section class="content-width author-profile-grid" aria-labelledby="author-introduction">
-    <figure class="author-portrait-frame">
-      <img src="/images/john-leo-pilit.jpg" alt="Portrait of John Leo L. Pilit" width="1812" height="2412" fetchpriority="high" />
-      <figcaption>John Leo L. Pilit</figcaption>
-    </figure>
-
-    <div class="author-profile-copy">
-      <p class="section-kicker">ABOUT THE AUTHOR</p>
-      <h2 id="author-introduction">Educator by profession.<br /><em>Writer by disposition.</em></h2>
-      <p>John Leo L. Pilit is a Licensed Professional Teacher (LPT) with a board rating of 90.60 and a Magna Cum Laude graduate of Bachelor of Secondary Education major in Science from Bulacan Agricultural State College (BASC). He is currently an Instructor at the BASC College of Education, while pursuing a Master of Arts in Science Education at BASC.</p>
-      <p>Prior to his current teaching position, he served as Secretary at the BASC College of Education for one year and five months, providing administrative and academic support. He later worked as a Research Assistant in the same college, contributing to academic and research-related activities.</p>
-      <p>He has a background in campus journalism and academic writing, having served as a feature writer for Ang Bukal, the official publication of John J. Russell Memorial High School, and participated in campus journalism throughout his secondary education. He has authored research papers and was recognized as BASC’s Best Student Researcher in the Social Science Category (2024).</p>
-      <p>He continues to develop his academic career through teaching, graduate studies, and research at BASC.</p>
-      <div class="author-profile-actions">
-        <a class="text-link" href="/academic/">View academic and professional profile <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/about/">About this space <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="author-facts-band">
-    <div class="content-width author-facts-grid">
-      <div>
-        <span class="author-fact-label">CURRENT ROLE</span>
-        <strong>{profile.role}</strong>
-        <span>{profile.unit}</span>
-      </div>
-      <div>
-        <span class="author-fact-label">INSTITUTION</span>
-        <strong>{profile.institution}</strong>
-        <span>{profile.credential}</span>
-      </div>
-      <div>
-        <span class="author-fact-label">GRADUATE STUDIES</span>
-        <strong>{profile.graduateStudy}</strong>
-        <span>{profile.graduateStatus}</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-width author-interests-section">
-    <div class="author-section-heading">
-      <p class="section-kicker">AREAS OF INTEREST</p>
-      <h2>Questions that shape the work.</h2>
-    </div>
-    <div class="author-interest-list">
-      {profile.teaching.map((item) => (
-        <article class="author-interest-item">
-          <span>{item.code}</span>
-          <div>
-            <h3>{item.name}</h3>
-            <p>{item.focus}</p>
-          </div>
-        </article>
-      ))}
-      <article class="author-interest-item">
-        <span>RESEARCH</span>
-        <div>
-          <h3>Environmental responsibility and sustainability</h3>
-          <p>Research interests include eco-spirituality, environmental responsibility, and sustainable practices among future science educators.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="author-selected-work">
-    <div class="content-width">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">SELECTED FROM THE ARCHIVE</p>
-          <h2>Some recent writings</h2>
-        </div>
-        <a class="text-link" href="/writings/">Explore all writings <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="publication-grid">
-        {selectedPublications.map((publication) => <PublicationCard publication={publication} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="content-width author-connect-section">
-    <p class="section-kicker">ELSEWHERE ONLINE</p>
-    <h2>Find and follow the work.</h2>
-    <div class="author-social-links">
-      <a href="https://fb.com/drpilit" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
-      <a href="https://independent.academia.edu/drpilit" target="_blank" rel="noopener noreferrer">Academia <span aria-hidden="true">↗</span></a>
-      <a href="mailto:jlp.basc@gmail.com">Email John Leo <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en-PH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <link rel="canonical" href={canonicalDestination} />
+    <title>Author profile moved | drpilit</title>
+  </head>
+  <body>
+    <p>This profile has moved. Continue to <a href="/about/">About — John Leo L. Pilit</a>.</p>
+  </body>
+</html>

@@ -23,7 +23,7 @@ const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
 const wpCategories = publication.wordpressCategories ?? [];
 const topicTags = publication.tags ?? [];
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const authorUrl = Astro.site ? new URL('/author/', Astro.site).href : undefined;
+const authorUrl = Astro.site ? new URL('/about/', Astro.site).href : undefined;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -51,7 +51,7 @@ const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
         {dateLabel && <time datetime={publication.date}>{dateLabel}</time>}
         <span>{readingMinutes} min read · approximately {wordCount} words</span>
       </div>
-      <p class="reading-byline">Written by <a href="/author/">John Leo Pilit</a></p>
+      <p class="reading-byline">Written by <a href="/about/">John Leo L. Pilit</a></p>
       {relatedCollections.length > 0 && <div class="reading-tags" aria-label="drpilit collections">{relatedCollections.map((collection) => <a href={`/collections/${collection.slug}/`}>{collection.name}</a>)}</div>}
       {(wpCategories.length > 0 || topicTags.length > 0) && (
         <div class="article-taxonomy" aria-label="Publication categories and topics">

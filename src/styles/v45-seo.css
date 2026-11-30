@@ -283,3 +283,17 @@
     align-items: flex-start;
   }
 }
+
+/* v4.6 — consolidated About and author profile */
+.about-profile-hero { padding-bottom: 34px; }
+.about-space-section { padding: 84px 0 92px; background: #f0ece4; }
+.about-space-heading { max-width: 760px; margin-bottom: 28px; }
+.about-space-heading h2 { margin: 0 0 14px; color: var(--ink); font-family: var(--serif); font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
+.about-space-heading h2 em { color: var(--accent); }
+.about-space-heading .page-intro { margin-top: 12px; }
+.about-space-prose { max-width: 850px; }
+.about-space-prose > :first-child { margin-top: 0; }
+.about-space-prose h2 { margin-top: 1.8em; font-size: 1.8rem; }
+@media (max-width: 600px) {
+  .about-space-section { padding: 65px 0 72px; }
+}

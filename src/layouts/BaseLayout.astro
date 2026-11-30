@@ -27,7 +27,7 @@ const metaDescription = String(description || 'A personal literary archive by Jo
 // same in local development and production, so localhost is never published.
 const siteUrl = Astro.site ? new URL('/', Astro.site).href : undefined;
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const authorUrl = siteUrl ? new URL('/author/', siteUrl).href : undefined;
+const authorUrl = siteUrl ? new URL('/about/', siteUrl).href : undefined;
 const authorId = authorUrl ? `${authorUrl}#person` : undefined;
 const websiteId = siteUrl ? `${siteUrl}#website` : undefined;
 const pageId = canonicalUrl ? `${canonicalUrl}#webpage` : undefined;
@@ -43,6 +43,7 @@ const personNode = {
   '@type': 'Person',
   '@id': authorId,
   name: profile.name,
+  alternateName: ['John Leo Pilit', 'drpilit'],
   url: authorUrl,
   image: portraitUrl,
   description: 'John Leo L. Pilit is an Instructor at Bulacan Agricultural State College (BASC), a Licensed Professional Teacher, a Magna Cum Laude graduate of Bachelor of Secondary Education major in Science, and a writer and researcher. He is the creator of drpilit.',
@@ -125,7 +126,7 @@ const schemaJson = schemaGraph ? JSON.stringify(schemaGraph).replace(/</g, '\\u0
     <meta name="author" content="John Leo L. Pilit" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:locale" content="en_PH" />
-    <link rel="author" href="/author/" />
+    <link rel="author" href="/about/" />
     <link rel="alternate" type="application/rss+xml" title="drpilit — Latest writings" href="/rss.xml" />
     <title>{pageTitle}</title>
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
