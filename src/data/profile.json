@@ -1,12 +1,12 @@
 {
-  "name": "John Leo Pilit",
-  "role": "College Instructor",
+  "name": "John Leo L. Pilit",
+  "role": "Instructor",
   "unit": "College of Education",
   "institution": "Bulacan Agricultural State College",
-  "credential": "Licensed Professional Teacher",
+  "credential": "Licensed Professional Teacher (LPT)",
   "boardRating": "90.60",
-  "graduateStudy": "Master of Arts in Education, major in Science",
-  "graduateInstitution": "Bulacan Agricultural State College",
+  "graduateStudy": "Master of Arts in Science Education",
+  "graduateInstitution": "Bulacan Agricultural State College (BASC)",
   "graduateStatus": "In progress",
   "distinctions": [
     {
@@ -20,6 +20,10 @@
     {
       "level": "Elementary",
       "title": "Valedictorian"
+    },
+    {
+      "level": "Research · 2024",
+      "title": "Best Student Researcher — Social Science Category"
     }
   ],
   "teaching": [

@@ -1,34 +1,131 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import profile from '../data/profile.json';
 import '../styles/global.css';
 import '../styles/v44-refinements.css';
+import '../styles/v45-seo.css';
+
 const {
   title = 'drpilit — Not all stories are told aloud.',
-  description = 'A personal literary archive and professional space by John Leo Pilit.',
+  description = 'A personal literary archive and professional website by John Leo L. Pilit.',
   active = '',
   type = 'website',
+  pageType = 'WebPage',
   publishedTime = '',
   tags = [],
+  image = '/images/drpilit-social-card.jpg',
 } = Astro.props;
+
 const pageTitle = title.toLowerCase().includes('drpilit') ? title : `${title} | drpilit`;
-const metaDescription = String(description || 'A personal literary archive by John Leo Pilit.')
+const metaDescription = String(description || 'A personal literary archive by John Leo L. Pilit.')
   .replace(/\s+/g, ' ')
   .trim()
   .slice(0, 190);
-// Astro.site is added when the public GitHub Pages address or custom domain is chosen.
-// Do not emit localhost as a canonical URL during local development.
+
+// The public canonical origin is defined in astro.config.mjs. It remains the
+// same in local development and production, so localhost is never published.
+const siteUrl = Astro.site ? new URL('/', Astro.site).href : undefined;
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const authorUrl = siteUrl ? new URL('/author/', siteUrl).href : undefined;
+const authorId = authorUrl ? `${authorUrl}#person` : undefined;
+const websiteId = siteUrl ? `${siteUrl}#website` : undefined;
+const pageId = canonicalUrl ? `${canonicalUrl}#webpage` : undefined;
+const portraitUrl = siteUrl ? new URL('/images/john-leo-pilit.jpg', siteUrl).href : undefined;
+const socialImageUrl = siteUrl ? new URL(image, siteUrl).href : undefined;
+
+const socialProfiles = [
+  'https://fb.com/drpilit',
+  'https://independent.academia.edu/drpilit',
+];
+
+const personNode = {
+  '@type': 'Person',
+  '@id': authorId,
+  name: profile.name,
+  url: authorUrl,
+  image: portraitUrl,
+  description: 'John Leo L. Pilit is an Instructor at Bulacan Agricultural State College (BASC), a Licensed Professional Teacher, a Magna Cum Laude graduate of Bachelor of Secondary Education major in Science, and a writer and researcher. He is the creator of drpilit.',
+  jobTitle: profile.role,
+  worksFor: {
+    '@type': 'CollegeOrUniversity',
+    name: profile.institution,
+    department: {
+      '@type': 'Organization',
+      name: profile.unit,
+    },
+  },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: profile.credential,
+    credentialCategory: 'Professional license',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Bulacan Agricultural State College (BASC)',
+  },
+  award: 'BASC Best Student Researcher in the Social Science Category (2024)',
+  knowsAbout: [
+    'Science education',
+    'Science, Technology, and Society',
+    'Physics education',
+    'Earth and Space Science education',
+    'Environmental responsibility',
+    'Sustainable practices',
+    'Poetry and creative writing',
+    'Campus journalism',
+    'Academic writing',
+  ],
+  sameAs: socialProfiles,
+};
+
+const schemaGraph = siteUrl && authorId && websiteId && canonicalUrl && pageId
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': websiteId,
+          url: siteUrl,
+          name: 'drpilit',
+          description: 'A personal literary archive and professional website by John Leo L. Pilit. Not all stories are told aloud.',
+          inLanguage: 'en-PH',
+          publisher: { '@id': authorId },
+          creator: { '@id': authorId },
+        },
+        personNode,
+        {
+          '@type': pageType,
+          '@id': pageId,
+          url: canonicalUrl,
+          name: pageTitle,
+          description: metaDescription,
+          inLanguage: 'en-PH',
+          isPartOf: { '@id': websiteId },
+          ...(pageType === 'ProfilePage'
+            ? { mainEntity: { '@id': authorId } }
+            : { about: { '@id': authorId } }),
+          ...(socialImageUrl
+            ? { primaryImageOfPage: { '@type': 'ImageObject', url: socialImageUrl } }
+            : {}),
+        },
+      ],
+    }
+  : null;
+
+const schemaJson = schemaGraph ? JSON.stringify(schemaGraph).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-PH">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f2eb" />
     <meta name="description" content={metaDescription} />
-    <meta name="author" content="John Leo Pilit" />
+    <meta name="author" content="John Leo L. Pilit" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:locale" content="en_PH" />
+    <link rel="author" href="/author/" />
     <link rel="alternate" type="application/rss+xml" title="drpilit — Latest writings" href="/rss.xml" />
     <title>{pageTitle}</title>
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -37,11 +134,19 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href :
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    {socialImageUrl && <meta property="og:image:width" content="1200" />}
+    {socialImageUrl && <meta property="og:image:height" content="630" />}
+    {socialImageUrl && <meta property="og:image:alt" content="drpilit — Not all stories are told aloud. Personal literary archive by John Leo L. Pilit." />}
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === 'article' && authorUrl && <meta property="article:author" content={authorUrl} />}
     {Array.isArray(tags) && tags.map((tag) => <meta property="article:tag" content={tag} />)}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={metaDescription} />
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+    {socialImageUrl && <meta name="twitter:image:alt" content="drpilit — Not all stories are told aloud. Personal literary archive by John Leo L. Pilit." />}
+    {schemaJson && <script type="application/ld+json" set:html={schemaJson}></script>}
     <slot name="head" />
   </head>
   <body>

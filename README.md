@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# drpilit
 
-```sh
-npm create astro@latest -- --template minimal
+**Not all stories are told aloud.**
+
+The personal literary archive and professional website of John Leo Pilit.
+
+## Local development
+
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Build the production website:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```powershell
+npm.cmd run build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Preview the production build locally:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```powershell
+npm.cmd run preview
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Main sections
 
-## 🧞 Commands
+- `/` — Homepage
+- `/about/` — About the drpilit archive
+- `/author/` — Author profile for John Leo Pilit
+- `/academic/` — Academic and professional profile
+- `/writings/` — Literary archive
+- `/collections/` — Six literary collections
 
-All commands are run from the root of the project, from a terminal:
+## Search and metadata
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+The site uses canonical URLs, Open Graph and Twitter metadata, XML sitemap generation, and JSON-LD structured data for the website, author, profile page, and individual creative works.
 
-## 👀 Want to learn more?
+## Deployment
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The site is deployed to GitHub Pages through GitHub Actions from the `main` branch.
+
+Public site: <https://drpilit.github.io/>
+
+## Content and privacy
+
+Do not commit passwords, API keys, private environment files, or unpublished confidential material. The GitHub Pages repository is public.

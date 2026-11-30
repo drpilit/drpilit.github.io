@@ -4,12 +4,10 @@ import publications from '../../data/publications.json';
 import collections from '../../data/collections.json';
 
 export function getStaticPaths() {
-  // Compute the list inside getStaticPaths. Astro executes this function in
-  // its own build-time context, so it must not rely on a value initialized
-  // in the component frontmatter scope.
   const orderedForPaths = [...publications].sort((a, b) => b.date.localeCompare(a.date));
   return orderedForPaths.map((publication) => ({ params: { slug: publication.slug }, props: { publication } }));
 }
+
 const orderedPublications = [...publications].sort((a, b) => b.date.localeCompare(a.date));
 const { publication } = Astro.props;
 const currentIndex = orderedPublications.findIndex((item) => item.slug === publication.slug);
@@ -25,16 +23,19 @@ const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
 const wpCategories = publication.wordpressCategories ?? [];
 const topicTags = publication.tags ?? [];
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const authorUrl = Astro.site ? new URL('/author/', Astro.site).href : undefined;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
+  '@id': canonicalUrl ? `${canonicalUrl}#work` : undefined,
   name: publication.title,
   headline: publication.title,
   description: publication.excerpt,
   datePublished: publication.date,
-  author: { '@type': 'Person', name: 'John Leo Pilit' },
+  author: authorUrl ? { '@id': `${authorUrl}#person` } : { '@type': 'Person', name: 'John Leo Pilit' },
   genre: publication.kind,
   keywords: [...wpCategories, ...topicTags].join(', '),
+  mainEntityOfPage: canonicalUrl,
   ...(canonicalUrl ? { url: canonicalUrl } : {}),
 };
 const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
@@ -50,6 +51,7 @@ const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
         {dateLabel && <time datetime={publication.date}>{dateLabel}</time>}
         <span>{readingMinutes} min read · approximately {wordCount} words</span>
       </div>
+      <p class="reading-byline">Written by <a href="/author/">John Leo Pilit</a></p>
       {relatedCollections.length > 0 && <div class="reading-tags" aria-label="drpilit collections">{relatedCollections.map((collection) => <a href={`/collections/${collection.slug}/`}>{collection.name}</a>)}</div>}
       {(wpCategories.length > 0 || topicTags.length > 0) && (
         <div class="article-taxonomy" aria-label="Publication categories and topics">
