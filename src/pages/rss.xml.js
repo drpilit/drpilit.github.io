@@ -34,8 +34,9 @@ export async function GET({ site }) {
 
   const items = sorted.map((publication) => {
     const itemUrl = new URL(`/writings/${publication.slug}/`, siteUrl).href;
-    const date = publication.date
-      ? new Date(`${publication.date}T00:00:00Z`).toUTCString()
+    const publishedAt = publication.publishedAt || publication.date;
+    const date = publishedAt
+      ? new Date(publishedAt).toUTCString()
       : new Date(0).toUTCString();
     const description = publication.excerpt || stripHtml(publication.contentHtml || '');
     const categories = [...(publication.wordpressCategories ?? []), ...(publication.tags ?? [])]

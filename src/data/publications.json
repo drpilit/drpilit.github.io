@@ -14,7 +14,11 @@
     "tags": [
       "Pangarap sa Buwan",
       "Stilled Stanzas"
-    ]
+    ],
+    "seoDescription": "A brief Filipino poem reflecting on dreams, the moon, and the choice to follow an aspiration rather than chase what recedes.",
+    "publishedAt": "2022-11-30T08:28:27+08:00",
+    "modifiedAt": "2025-09-28T10:25:44+08:00",
+    "inLanguage": "fil"
   },
   {
     "title": "The Deepest (Flash Fiction)",
@@ -33,7 +37,11 @@
     "tags": [
       "Flash fiction",
       "The Deepest"
-    ]
+    ],
+    "seoDescription": "A science-fiction flash fiction story about a decaying universe, humanity’s departure aboard Novaprion, and an unexplained disturbance in time.",
+    "publishedAt": "2024-08-13T12:12:14+08:00",
+    "modifiedAt": "2024-10-22T08:33:09+08:00",
+    "inLanguage": "en"
   },
   {
     "title": "Darkest Hour",
@@ -51,7 +59,11 @@
     ],
     "tags": [
       "Darkest Hour"
-    ]
+    ],
+    "seoDescription": "A poem about sleepless nights, fear, inner turmoil, and the search for peace amid haunting thoughts and shadows.",
+    "publishedAt": "2024-08-19T20:53:48+08:00",
+    "modifiedAt": "2025-06-08T12:26:12+08:00",
+    "inLanguage": "en"
   },
   {
     "title": "Leonardo B. Pilit: A Life Remembered",
@@ -59,11 +71,15 @@
     "date": "2025-03-02",
     "displayDate": "2025-03-02",
     "excerpt": "A remembrance of Leonardo B. Pilit (21 October 1946 – 24 September 2023), born in Batangas to Severo Pilit and Benita Bautista.",
-    "contentHtml": "<p><strong>by JLL Pilit | about x words, x minutes read time</strong></p>\n\n\n<p>Leonardo B. Pilit (21 October 1946 – 24 September 2023) was born in Batangas to Severo Pilit and Benita Bautista.</p>",
+    "contentHtml": "<p>Leonardo B. Pilit (21 October 1946 – 24 September 2023) was born in Batangas to Severo Pilit and Benita Bautista.</p>",
     "collections": [],
     "kind": "Remembrance",
     "wordpressCategories": [],
-    "tags": []
+    "tags": [],
+    "seoDescription": "A brief remembrance of Leonardo B. Pilit (1946–2023), born in Batangas to Severo Pilit and Benita Bautista.",
+    "publishedAt": "2025-03-02T08:27:24+08:00",
+    "modifiedAt": "2025-03-02T08:30:48+08:00",
+    "inLanguage": "en"
   },
   {
     "title": "Not Yet Home",
@@ -83,7 +99,11 @@
     "tags": [
       "Not Yet Home",
       "Stilled Stanzas"
-    ]
+    ],
+    "seoDescription": "A short poem about alienation, grief, and the unsettling feeling of leaving home without yet finding where one belongs.",
+    "publishedAt": "2025-06-26T07:15:30+08:00",
+    "modifiedAt": "2026-07-26T20:19:05+08:00",
+    "inLanguage": "en"
   },
   {
     "title": "Between Dream and Gone",
@@ -101,7 +121,11 @@
     ],
     "tags": [
       "Between Dream and Gone"
-    ]
+    ],
+    "seoDescription": "A poem about dreaming of a departed father, waking to loss, and holding on to memories that return in sleep.",
+    "publishedAt": "2025-09-28T10:06:16+08:00",
+    "modifiedAt": "2025-09-28T10:06:16+08:00",
+    "inLanguage": "en"
   },
   {
     "title": "A Gruesome Death",
@@ -119,7 +143,11 @@
     ],
     "tags": [
       "A Gruesome Death"
-    ]
+    ],
+    "seoDescription": "A dark poem that explores sorrow, inner struggle, and the speaker’s attempt to express the depth of suffering.",
+    "publishedAt": "2025-11-01T21:01:24+08:00",
+    "modifiedAt": "2025-11-01T21:01:24+08:00",
+    "inLanguage": "en"
   },
   {
     "title": "Sinners",
@@ -137,6 +165,10 @@
     ],
     "tags": [
       "Sinners"
-    ]
+    ],
+    "seoDescription": "A narrative poem about a soldier’s inner conflict, temptation, regret, and the struggle to confront the war within.",
+    "publishedAt": "2026-07-26T21:10:42+08:00",
+    "modifiedAt": "2026-07-26T21:10:42+08:00",
+    "inLanguage": "en"
   }
 ]

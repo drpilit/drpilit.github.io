@@ -13,6 +13,7 @@ const {
   type = 'website',
   pageType = 'WebPage',
   publishedTime = '',
+  modifiedTime = '',
   tags = [],
   image = '/images/drpilit-social-card.jpg',
 } = Astro.props;
@@ -140,6 +141,7 @@ const schemaJson = schemaGraph ? JSON.stringify(schemaGraph).replace(/</g, '\\u0
     {socialImageUrl && <meta property="og:image:height" content="630" />}
     {socialImageUrl && <meta property="og:image:alt" content="drpilit — Not all stories are told aloud. Personal literary archive by John Leo L. Pilit." />}
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     {type === 'article' && authorUrl && <meta property="article:author" content={authorUrl} />}
     {Array.isArray(tags) && tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta name="twitter:card" content="summary_large_image" />
