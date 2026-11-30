@@ -1,0 +1,23 @@
+# Dependencies and generated files
+node_modules/
+dist/
+.astro/
+
+# Local editor and development files
+.vscode/
+AGENTS.md
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Local backups and repair copies
+backup-before-drpilit-*/
+src-backup-before-drpilit-*/
+style-backups/
+*.before-*
+
+# Operating system files
+.DS_Store
+Thumbs.db

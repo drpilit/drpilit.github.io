@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../data/profile.json';
+---
+<BaseLayout active="academic" title="Academic & Professional Profile" description="Teaching, research, and professional profile of John Leo Pilit.">
+  <section class="page-hero content-width academic-hero">
+    <p class="section-kicker">ACADEMIC &amp; PROFESSIONAL PROFILE</p>
+    <h1>Teaching with purpose.<br /><em>Writing with curiosity.</em></h1>
+    <p class="page-intro">A space for the work behind the words: teaching, continuing study, research, and the pursuit of thoughtful science education.</p>
+  </section>
+
+  <section class="content-width profile-overview">
+    <div class="profile-overview-main">
+      <p class="section-kicker">PROFILE</p>
+      <h2>{profile.name}</h2>
+      <p class="profile-role">{profile.role} · {profile.unit}<br />{profile.institution}</p>
+      <p class="profile-summary">An educator and writer interested in science education, inquiry, environmental responsibility, and the relationships among science, technology, and society.</p>
+      <a class="text-link" href="/about/">Read the story behind this space <span aria-hidden="true">↗</span></a>
+    </div>
+    <aside class="profile-credential-card">
+      <span class="profile-card-label">PROFESSIONAL CREDENTIAL</span>
+      <strong>{profile.credential}</strong>
+      <span class="profile-rating">{profile.boardRating}</span>
+      <span class="profile-rating-caption">Professional licensure examination rating</span>
+    </aside>
+  </section>
+
+  <section class="content-width profile-section">
+    <div class="profile-section-heading">
+      <p class="section-kicker">EDUCATION &amp; DISTINCTIONS</p>
+      <h2>Learning is a continuing practice.</h2>
+    </div>
+    <div class="profile-study-card">
+      <div>
+        <span class="profile-item-kicker">GRADUATE STUDIES · {profile.graduateStatus.toUpperCase()}</span>
+        <h3>{profile.graduateStudy}</h3>
+        <p>{profile.graduateInstitution}</p>
+      </div>
+      <span class="profile-study-mark" aria-hidden="true">01</span>
+    </div>
+    <div class="distinction-grid">
+      {profile.distinctions.map((item, index) => (
+        <article class="distinction-card">
+          <span class="profile-item-kicker">{item.level}</span>
+          <strong>{item.title}</strong>
+          <span class="distinction-number">0{index + 1}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="profile-dark-band">
+    <div class="content-width profile-section profile-dark-inner">
+      <div class="profile-section-heading">
+        <p class="section-kicker">TEACHING</p>
+        <h2>Learning science.<br /><em>Teaching science.</em></h2>
+        <p class="profile-dark-intro">Teaching connects scientific ideas with the questions, contexts, and decisions that shape everyday life.</p>
+      </div>
+      <div class="teaching-list">
+        {profile.teaching.map((item) => (
+          <article class="teaching-item">
+            <span class="teaching-code">{item.code}</span>
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.focus}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-width profile-section research-section">
+    <div class="profile-section-heading">
+      <p class="section-kicker">RESEARCH</p>
+      <h2>Questions worth investigating.</h2>
+      <p class="profile-section-intro">An ongoing research project connects environmental values, responsibility, and sustainable practices among future science teachers.</p>
+    </div>
+    <article class="research-card">
+      <span class="profile-item-kicker">CURRENT RESEARCH PROJECT · {profile.research.period}</span>
+      <h3>{profile.research.title}</h3>
+      <div class="research-meta">
+        <span>{profile.research.approach}</span>
+        <span>Science education · Sustainability</span>
+      </div>
+      <p class="research-note">{profile.research.note}</p>
+    </article>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import about from '../data/about.json';
+---
+<BaseLayout active="about" title="About" description="About drpilit and its creator, John Leo Pilit.">
+  <section class="page-hero content-width">
+    <p class="section-kicker">ABOUT THIS SPACE</p>
+    <h1>A little context.<br /><em>A lot of stories.</em></h1>
+    <p class="page-intro">drpilit is a personal archive for writing, reflection, and the ideas that stay with us.</p>
+  </section>
+  <section class="article-shell content-width">
+    <div class="prose imported-content" set:html={about.contentHtml}></div>
+  </section>
+</BaseLayout>

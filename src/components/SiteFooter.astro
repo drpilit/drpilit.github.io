@@ -1,0 +1,27 @@
+---
+import NewsletterSignup from './NewsletterSignup.astro';
+---
+<footer class="site-footer">
+  <NewsletterSignup />
+  <div class="footer-bottom">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/">drpilit<span>.</span></a>
+      <p>Not all stories are told aloud.</p>
+      <small>© {new Date().getFullYear()} drpilit. A personal archive by John Leo Pilit.</small>
+    </div>
+    <nav class="footer-socials" aria-label="Contact and social links">
+      <a class="footer-social-link" href="https://fb.com/drpilit" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14C16.49 3.05 15.45 3 14.24 3c-2.52 0-4.24 1.54-4.24 4.37V9.6H7.15v3.2H10V21h3.5Z"/></svg>
+        <span>FACEBOOK</span>
+      </a>
+      <a class="footer-social-link" href="mailto:jlp.basc@gmail.com" aria-label="Email address supplied by the site owner">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>GMAIL</span>
+      </a>
+      <a class="footer-social-link" href="https://independent.academia.edu/drpilit" target="_blank" rel="noopener noreferrer" aria-label="Academia profile (opens in a new tab)">
+        <span class="academia-mark" aria-hidden="true">A</span>
+        <span>ACADEMIA</span>
+      </a>
+    </nav>
+  </div>
+</footer>

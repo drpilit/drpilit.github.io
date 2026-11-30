@@ -1,0 +1,91 @@
+/* drpilit v4.4 — footer labels, newsletter presentation, and professional portrait card */
+.footer-social-link {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 600;
+}
+
+.academia-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Simple, composed author portrait treatment. */
+.prose .about-portrait {
+  float: right;
+  position: relative;
+  width: min(36%, 300px);
+  margin: .35rem 0 1.9rem 2.35rem;
+  padding: 12px 12px 11px;
+  border: 1px solid #d5cec2;
+  background: #fffefa;
+  box-shadow: 8px 8px 0 var(--paper-deep);
+}
+
+.prose .about-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 0;
+  background: var(--paper-deep);
+}
+
+.prose .about-portrait figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: #000;
+  font-family: var(--sans);
+  font-size: .63rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.prose .about-portrait figcaption::before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  height: 1px;
+  flex: 0 0 19px;
+  background: var(--accent);
+}
+
+/* Explicit focus states remain visible for keyboard users. */
+.footer-social-link:focus-visible,
+.newsletter-form input:focus-visible,
+.newsletter-form button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .prose .about-portrait {
+    width: min(40%, 285px);
+    margin-left: 1.6rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .prose .about-portrait {
+    float: none;
+    width: min(78%, 320px);
+    margin: 0 auto 1.8rem;
+  }
+}

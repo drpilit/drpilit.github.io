@@ -1,0 +1,34 @@
+---
+// Follow.it provides a free basic publisher plan. Its subscription endpoint
+// uses the field name "email" and identifies the referring public website.
+// The public RSS feed for this site is available at /rss.xml after deployment.
+import newsletter from '../data/newsletter.json';
+const actionUrl = String(newsletter.followItActionUrl || 'https://api.follow.it/subscribe').trim();
+---
+<section class="footer-newsletter" aria-labelledby="newsletter-heading">
+  <div class="footer-newsletter-inner">
+    <div class="newsletter-copy">
+      <p class="section-kicker">OCCASIONAL NOTES</p>
+      <h2 id="newsletter-heading">A new story, when it arrives.</h2>
+      <p>Receive a free email notification when a new poem, essay, or story is published.</p>
+    </div>
+    <div class="newsletter-form-wrap">
+      <form class="newsletter-form" action={actionUrl} method="get" aria-describedby="newsletter-note">
+        <label class="newsletter-sr-only" for="newsletter-email">Email address</label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          placeholder="Your email address"
+          required
+        />
+        <button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="newsletter-note" id="newsletter-note">
+        Free to join. Follow.it handles email notifications; readers can unsubscribe at any time. A confirmation step may appear after sign-up.
+      </p>
+    </div>
+  </div>
+</section>

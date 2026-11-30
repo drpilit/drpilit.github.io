@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import collections from '../../data/collections.json';
+import publications from '../../data/publications.json';
+const collectionCounts = collections.map((collection) => ({
+  ...collection,
+  count: publications.filter((publication) => publication.collections.includes(collection.slug)).length,
+}));
+const activeCollections = collectionCounts.filter((collection) => collection.count > 0).length;
+---
+<BaseLayout active="collections" title="Collections" description="Explore the six literary collections of drpilit.">
+  <section class="page-hero content-width collections-hero-v3">
+    <p class="section-kicker">THE LITERARY COLLECTIONS</p>
+    <h1>Six doors into<br /><em>the written word.</em></h1>
+    <p class="page-intro">Each collection has its own rhythm, form, and way of holding a thought. Explore the shelves below, from longer poems and short fiction to essays, reflections, and letters.</p>
+    <div class="collection-summary-strip">
+      <div><strong>06</strong><span>LITERARY COLLECTIONS</span></div>
+      <div><strong>{activeCollections}</strong><span>WITH PUBLISHED ENTRIES</span></div>
+      <div><strong>{collections.length - activeCollections}</strong><span>OPEN FOR FUTURE WRITING</span></div>
+    </div>
+  </section>
+
+  <section class="content-width collection-catalogue-v3">
+    <div class="collection-catalogue-grid">
+      {collectionCounts.map((collection, index) => (
+        <a class="collection-catalogue-card" href={`/collections/${collection.slug}/`}>
+          <div class="collection-catalogue-top">
+            <span class="collection-index">0{index + 1}</span>
+            <span class="collection-catalogue-type">{collection.short}</span>
+          </div>
+          <h2>{collection.name}</h2>
+          <p>{collection.description}</p>
+          <div class="collection-catalogue-bottom">
+            <span>{collection.count} {collection.count === 1 ? 'published piece' : 'published pieces'}</span>
+            <span class="collection-catalogue-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="collection-catalogue-note">Some writings may remain outside a named collection. Visit the complete <a href="/writings/">writing archive</a> to browse every published piece.</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import publications from '../../data/publications.json';
+import collections from '../../data/collections.json';
+
+const sortedPublications = [...publications].sort((a, b) => b.date.localeCompare(a.date));
+const writingKinds = [...new Set(publications.map((publication) => publication.kind))].sort();
+const wpCategories = [...new Set(publications.flatMap((publication) => publication.wordpressCategories ?? []))].sort();
+const topicTags = [...new Set(publications.flatMap((publication) => publication.tags ?? []))].sort((a, b) => a.localeCompare(b));
+const contentText = (html) => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const archiveTags = [...new Set([...wpCategories, ...topicTags])];
+---
+<BaseLayout active="writings" title="Writings" description="Poetry, essays, flash fiction, remembrances, and other published work from the drpilit archive." >
+  <section class="page-hero content-width">
+    <p class="section-kicker">THE WRITING ARCHIVE</p>
+    <h1>Words, gathered<br /><em>over time.</em></h1>
+    <p class="page-intro">Poems, short fiction, remembrances, and other pieces from the drpilit archive. Search by title or text, or narrow the archive by form, collection, category, or topic tag.</p>
+  </section>
+  <section class="content-width archive-section">
+    <div class="archive-panel">
+      <div class="archive-toolbar archive-toolbar--v4">
+        <div class="archive-search-group">
+          <label class="search-label" for="writing-search">Search the archive</label>
+          <input id="writing-search" class="search-input" type="search" placeholder="Search titles, excerpts, or text…" autocomplete="off" />
+        </div>
+        <div class="archive-filter-group">
+          <label class="search-label" for="kind-filter">Writing form</label>
+          <select id="kind-filter" class="filter-select">
+            <option value="">All forms</option>
+            {writingKinds.map((kind) => <option value={kind.toLowerCase()}>{kind}</option>)}
+          </select>
+        </div>
+        <div class="archive-filter-group">
+          <label class="search-label" for="collection-filter">Collection</label>
+          <select id="collection-filter" class="filter-select">
+            <option value="">All collections</option>
+            {collections.map((collection) => <option value={collection.slug}>{collection.name}</option>)}
+            <option value="uncategorized">Outside a collection</option>
+          </select>
+        </div>
+        <div class="archive-filter-group">
+          <label class="search-label" for="category-filter">Category</label>
+          <select id="category-filter" class="filter-select">
+            <option value="">All categories</option>
+            {wpCategories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </div>
+        <div class="archive-filter-group">
+          <label class="search-label" for="tag-filter">Topic tag</label>
+          <select id="tag-filter" class="filter-select">
+            <option value="">All tags</option>
+            {topicTags.map((tag) => <option value={tag}>{tag}</option>)}
+          </select>
+        </div>
+        <div class="archive-filter-group archive-sort-group">
+          <label class="search-label" for="sort-order">Sort by</label>
+          <select id="sort-order" class="filter-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <div class="archive-result-line">
+        <p class="archive-count" id="archive-count" aria-live="polite">Showing {publications.length} of {publications.length} published pieces</p>
+        <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+      </div>
+    </div>
+    <div class="publication-grid" id="writing-grid">
+      {sortedPublications.map((publication) => {
+        const categories = publication.wordpressCategories ?? [];
+        const tags = publication.tags ?? [];
+        const searchable = `${publication.title} ${publication.excerpt} ${publication.kind} ${categories.join(' ')} ${tags.join(' ')} ${contentText(publication.contentHtml)}`.toLowerCase();
+        const collectionSlugs = publication.collections.join(',');
+        return (
+          <div
+            class="searchable-card"
+            data-search={searchable}
+            data-kind={publication.kind.toLowerCase()}
+            data-collections={collectionSlugs}
+            data-categories={categories.join('|')}
+            data-tags={tags.join('|')}
+            data-date={publication.date}
+            data-title={publication.title.toLowerCase()}
+          >
+            <PublicationCard publication={publication} />
+          </div>
+        );
+      })}
+    </div>
+    <p class="empty-search" id="empty-search" hidden>No matching writings. Try changing or clearing your filters.</p>
+{archiveTags.length > 0 && (
+      <div class="topic-index">
+        <p class="section-kicker">EXPLORE TOPICS</p>
+        <div class="topic-chip-list">
+          {topicTags.map((tag) => <a class="topic-chip" href={`/writings/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}
+        </div>
+      </div>
+    )}
+  </section>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#writing-search');
+    const kindFilter = document.querySelector<HTMLSelectElement>('#kind-filter');
+    const collectionFilter = document.querySelector<HTMLSelectElement>('#collection-filter');
+    const categoryFilter = document.querySelector<HTMLSelectElement>('#category-filter');
+    const tagFilter = document.querySelector<HTMLSelectElement>('#tag-filter');
+    const sortOrder = document.querySelector<HTMLSelectElement>('#sort-order');
+    const clearButton = document.querySelector<HTMLButtonElement>('#clear-filters');
+    const grid = document.querySelector<HTMLDivElement>('#writing-grid');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.searchable-card'));
+    const empty = document.querySelector<HTMLParagraphElement>('#empty-search');
+    const count = document.querySelector<HTMLParagraphElement>('#archive-count');
+
+    const updateArchive = () => {
+      const query = search?.value.trim().toLowerCase() ?? '';
+      const kind = kindFilter?.value ?? '';
+      const collection = collectionFilter?.value ?? '';
+      const category = categoryFilter?.value ?? '';
+      const tag = tagFilter?.value ?? '';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesSearch = (card.dataset.search ?? '').includes(query);
+        const matchesKind = !kind || card.dataset.kind === kind;
+        const cardCollections = (card.dataset.collections ?? '').split(',').filter(Boolean);
+        const categories = (card.dataset.categories ?? '').split('|').filter(Boolean);
+        const tags = (card.dataset.tags ?? '').split('|').filter(Boolean);
+        const matchesCollection = !collection || (collection === 'uncategorized' ? cardCollections.length === 0 : cardCollections.includes(collection));
+        const matchesCategory = !category || categories.includes(category);
+        const matchesTag = !tag || tags.includes(tag);
+        const show = matchesSearch && matchesKind && matchesCollection && matchesCategory && matchesTag;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (empty) empty.hidden = visible !== 0;
+      if (count) count.textContent = `Showing ${visible} of ${cards.length} published pieces`;
+
+      const mode = sortOrder?.value ?? 'newest';
+      const ordered = [...cards].sort((a, b) => {
+        if (mode === 'oldest') return (a.dataset.date ?? '').localeCompare(b.dataset.date ?? '');
+        if (mode === 'title') return (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
+        return (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '');
+      });
+      ordered.forEach((card) => grid?.append(card));
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const tagParam = params.get('tag');
+    const categoryParam = params.get('category');
+    if (tagParam && tagFilter && Array.from(tagFilter.options).some((option) => option.value === tagParam)) tagFilter.value = tagParam;
+    if (categoryParam && categoryFilter && Array.from(categoryFilter.options).some((option) => option.value === categoryParam)) categoryFilter.value = categoryParam;
+
+    search?.addEventListener('input', updateArchive);
+    [kindFilter, collectionFilter, categoryFilter, tagFilter, sortOrder].forEach((control) => control?.addEventListener('change', updateArchive));
+    clearButton?.addEventListener('click', () => {
+      if (search) search.value = '';
+      if (kindFilter) kindFilter.value = '';
+      if (collectionFilter) collectionFilter.value = '';
+      if (categoryFilter) categoryFilter.value = '';
+      if (tagFilter) tagFilter.value = '';
+      if (sortOrder) sortOrder.value = 'newest';
+      window.history.replaceState({}, '', window.location.pathname);
+      updateArchive();
+      search?.focus();
+    });
+    updateArchive();
+  </script>
+</BaseLayout>

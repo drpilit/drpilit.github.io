@@ -1,0 +1,24 @@
+---
+const { active = '' } = Astro.props;
+const links = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/about/', label: 'About', key: 'about' },
+  { href: '/writings/', label: 'Writings', key: 'writings' },
+  { href: '/collections/', label: 'Collections', key: 'collections' },
+  { href: '/academic/', label: 'Academic', key: 'academic' },
+];
+---
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="drpilit home">
+      <span class="brand-name">drpilit<span class="brand-period">.</span></span>
+      <span class="brand-tagline">Not all stories are told aloud.</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      {links.map((link) => (
+        <a href={link.href} class:list={['nav-link', { 'is-active': active === link.key }]} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

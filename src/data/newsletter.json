@@ -1,0 +1,7 @@
+{
+  "provider": "follow.it",
+  "followItActionUrl": "https://api.follow.it/subscribe",
+  "method": "get",
+  "hiddenFields": [],
+  "status": "form-enabled-rss-required-for-automatic-new-post-notifications"
+}

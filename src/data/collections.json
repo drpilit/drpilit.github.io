@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "echoes-and-essays",
+    "name": "Echoes and Essays",
+    "short": "Essays",
+    "description": "Thoughtful prose on life, love, and everything in between.",
+    "long": "Thoughtful prose on life, love, and everything in between."
+  },
+  {
+    "slug": "verses-and-vignettes",
+    "name": "Verses and Vignettes",
+    "short": "Poetry",
+    "description": "Full-length poems that explore the quiet, the aching, and the beauty of human nature.",
+    "long": "Full-length poems that explore the quiet, the aching, and the beauty of human nature."
+  },
+  {
+    "slug": "stilled-stanzas",
+    "name": "Stilled Stanzas",
+    "short": "Short poems",
+    "description": "Brief but lingering one-stanza poems that whisper more than they say.",
+    "long": "Brief but lingering one-stanza poems that whisper more than they say."
+  },
+  {
+    "slug": "inksnaps",
+    "name": "InkSnaps",
+    "short": "Short fiction",
+    "description": "Short stories that unfold in a blink.",
+    "long": "Short stories that unfold in a blink."
+  },
+  {
+    "slug": "the-3-am-shelf",
+    "name": "The 3 A.M. Shelf",
+    "short": "Reflections",
+    "description": "Mind wanderings from the stillest hours. Raw. Restless. Real.",
+    "long": "Mind wanderings from the stillest hours. Raw. Restless. Real."
+  },
+  {
+    "slug": "letters-unsent",
+    "name": "Letters Unsent",
+    "short": "Letters",
+    "description": "Unsent letters, quiet confessions, and words meant for someone, somewhere.",
+    "long": "Unsent letters, quiet confessions, and words meant for someone, somewhere."
+  }
+]

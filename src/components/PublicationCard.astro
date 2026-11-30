@@ -1,0 +1,12 @@
+---
+const { publication, compact = false } = Astro.props;
+const dateLabel = publication.date
+  ? new Date(`${publication.date}T00:00:00`).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })
+  : '';
+---
+<article class:list={['publication-card', { 'publication-card--compact': compact }]}>
+  <div class="card-meta"><span>{publication.kind}</span>{dateLabel && <time datetime={publication.date}>{dateLabel}</time>}</div>
+  <h3><a href={`/writings/${publication.slug}/`}>{publication.title}</a></h3>
+  <p>{publication.excerpt}</p>
+  <a class="text-link" href={`/writings/${publication.slug}/`}>Read the piece <span aria-hidden="true">↗</span></a>
+</article>

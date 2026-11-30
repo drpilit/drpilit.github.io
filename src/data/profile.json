@@ -1,0 +1,43 @@
+{
+  "name": "John Leo Pilit",
+  "role": "College Instructor",
+  "unit": "College of Education",
+  "institution": "Bulacan Agricultural State College",
+  "credential": "Licensed Professional Teacher",
+  "boardRating": "90.60",
+  "graduateStudy": "Master of Arts in Education, major in Science",
+  "graduateInstitution": "Bulacan Agricultural State College",
+  "graduateStatus": "In progress",
+  "distinctions": [
+    {
+      "level": "College",
+      "title": "Magna Cum Laude"
+    },
+    {
+      "level": "High school",
+      "title": "With High Honors"
+    },
+    {
+      "level": "Elementary",
+      "title": "Valedictorian"
+    }
+  ],
+  "teaching": [
+    {
+      "code": "SCI 100",
+      "name": "Science, Technology, and Society",
+      "focus": "Science, technology, society, ethics, and the environment."
+    },
+    {
+      "code": "SCI 102",
+      "name": "Teaching Science in the Intermediate Grades",
+      "focus": "Physics, Earth Science, and Space Science."
+    }
+  ],
+  "research": {
+    "title": "Eco-Spirituality, Environmental Responsibility, and Sustainable Practices among Bachelor of Secondary Education Major in Science Students",
+    "period": "First Semester, Academic Year 2026–2027",
+    "approach": "Embedded mixed-methods study",
+    "note": "The study examines how eco-spirituality and environmental responsibility relate to sustainable practices among future science educators."
+  }
+}
